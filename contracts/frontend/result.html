@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Decentralized Voting System</h1>
+    <h2>Voting Results</h2>
+
+    <p>Candidate 1: <span id="c1">0</span> Votes</p>
+    <p>Candidate 2: <span id="c2">0</span> Votes</p>
+    <p>Candidate 3: <span id="c3">0</span> Votes</p>
+
+    <h3>Thank You for Voting!</h3>
+
+</div>
+<script>
+let candidate = localStorage.getItem("selectedCandidate");
+
+if (candidate === "Candidate 1") {
+    document.getElementById("c1").innerHTML = "1";
+}
+else if (candidate === "Candidate 2") {
+    document.getElementById("c2").innerHTML = "1";
+}
+else if (candidate === "Candidate 3") {
+    document.getElementById("c3").innerHTML = "1";
+}
+</script>
+</body>
+</html>

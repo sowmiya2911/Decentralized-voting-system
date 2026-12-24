@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Candidate Selection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Decentralized Voting System</h1>
+        <h2>Select Your Candidate</h2>
+
+        <label>
+            <input type="radio" name="candidate" value="Candidate 1">
+            Candidate 1
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="candidate" value="Candidate 2">
+            Candidate 2
+        </label>
+
+        <br><br>
+
+        <label>
+            <input type="radio" name="candidate" value="Candidate 3">
+            Candidate 3
+        </label>
+
+        <br><br>
+
+        <button onclick="vote()">Vote</button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script>
+        function vote() {
+            let selected = document.querySelector(
+                'input[name="candidate"]:checked'
+            );
+
+            if (selected) {
+                localStorage.setItem(
+                    "selectedCandidate",
+                    selected.value
+                );
+
+                alert("Your vote has been submitted!");
+                window.location.href = "result.html";
+            } else {
+                alert("Please select a candidate");
+            }
+        }
+    </script>
+
+</body>
+</html>
