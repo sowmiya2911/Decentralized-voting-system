@@ -1,3 +1,4 @@
+
 async function login() {
     let voterId = document.getElementById("voterId").value;
     let password = document.getElementById("password").value;
@@ -17,13 +18,16 @@ async function login() {
 
         if (response.ok) {
             localStorage.setItem("token", data.token);
+            localStorage.setItem("role", data.role);
+
             alert("Login Successful!");
             window.location.href = "candidates.html";
         } else {
-            message.innerHTML = data.detail;
+            message.innerHTML = data.detail || "Login failed";
         }
 
     } catch (error) {
         message.innerHTML = "Backend connection failed";
+        console.error(error);
     }
 }

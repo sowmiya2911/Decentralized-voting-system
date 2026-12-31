@@ -2,8 +2,13 @@
 <html>
 <head>
     <title>Voting Results</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Web3 Library -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
 </head>
+
 <body>
 
 <div class="container">
@@ -18,18 +23,93 @@
     <h3>Thank You for Voting!</h3>
 
 </div>
-<script>
-let candidate = localStorage.getItem("selectedCandidate");
 
-if (candidate === "Candidate 1") {
-    document.getElementById("c1").innerHTML = "1";
+<script>
+
+async function loadResults() {
+
+    try {
+
+        // Check Web3 library
+        if (typeof Web3 === "undefined") {
+            throw new Error("Web3 library not loaded");
+        }
+
+        // Check MetaMask
+        if (!window.ethereum) {
+            throw new Error("Please install MetaMask");
+        }
+
+        const web3 = new Web3(window.ethereum);
+
+        // Connect MetaMask
+        await window.ethereum.request({
+            method: "eth_requestAccounts"
+        });
+
+        // Load Voting contract
+        const response = await fetch(
+            "../../build/contracts/Voting.json"
+        );
+
+        if (!response.ok) {
+            throw new Error("Voting.json not found");
+        }
+
+        const artifact = await response.json();
+
+        // Get network
+        const networkId = await web3.eth.net.getId();
+
+        const deployed = artifact.networks[networkId];
+
+        if (!deployed) {
+            throw new Error("Contract not deployed on this network");
+        }
+
+        // Connect smart contract
+        const contract = new web3.eth.Contract(
+            artifact.abi,
+            deployed.address
+        );
+
+        console.log("Voting contract connected successfully");
+
+        // Get candidate count
+        const count = Number(
+            await contract.methods.getCountCandidates().call()
+        );
+
+        console.log("Candidate count:", count);
+
+        // Get candidate vote counts
+        for (let i = 1; i <= count; i++) {
+
+            const candidate = await contract.methods
+                .getCandidate(i).call();
+
+            console.log("Candidate:", candidate);
+
+            const resultElement =
+                document.getElementById("c" + i);
+
+            if (resultElement) {
+                resultElement.innerText = candidate[3];
+            }
+        }
+
+    } catch (error) {
+
+        console.error("Result Error:", error);
+
+        alert("Unable to load results: " + error.message);
+
+    }
 }
-else if (candidate === "Candidate 2") {
-    document.getElementById("c2").innerHTML = "1";
-}
-else if (candidate === "Candidate 3") {
-    document.getElementById("c3").innerHTML = "1";
-}
+
+loadResults();
+
 </script>
+
 </body>
 </html>

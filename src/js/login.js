@@ -25,7 +25,7 @@ loginForm.addEventListener('submit', (event) => {
       console.log(data.role)
       localStorage.setItem('jwtTokenAdmin', data.token);
       window.location.replace(`http://127.0.0.1:8080/admin.html?Authorization=Bearer ${localStorage.getItem('jwtTokenAdmin')}`);
-    } else if (data.role === 'user'){
+    } else if (data.role === 'voter'){
       localStorage.setItem('jwtTokenVoter', data.token);
       window.location.replace(`http://127.0.0.1:8080/index.html?Authorization=Bearer ${localStorage.getItem('jwtTokenVoter')}`);
     }

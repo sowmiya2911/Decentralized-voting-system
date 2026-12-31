@@ -1,9 +1,7 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>Candidate Selection</title>
-    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -13,21 +11,21 @@
         <h2>Select Your Candidate</h2>
 
         <label>
-            <input type="radio" name="candidate" value="Candidate 1">
+            <input type="radio" name="candidate" value="1">
             Candidate 1
         </label>
 
         <br><br>
 
         <label>
-            <input type="radio" name="candidate" value="Candidate 2">
+            <input type="radio" name="candidate" value="2">
             Candidate 2
         </label>
 
         <br><br>
 
         <label>
-            <input type="radio" name="candidate" value="Candidate 3">
+            <input type="radio" name="candidate" value="3">
             Candidate 3
         </label>
 
@@ -38,26 +36,15 @@
         <p id="message"></p>
 
     </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/web3/1.10.0/web3.min.js"></script>
 
-    <script>
-        function vote() {
-            let selected = document.querySelector(
-                'input[name="candidate"]:checked'
-            );
+<script>
+window.addEventListener("load", function() {
+    console.log("MetaMask detected:", !!window.ethereum);
+});
+</script>
 
-            if (selected) {
-                localStorage.setItem(
-                    "selectedCandidate",
-                    selected.value
-                );
-
-                alert("Your vote has been submitted!");
-                window.location.href = "result.html";
-            } else {
-                alert("Please select a candidate");
-            }
-        }
-    </script>
-
+<script src="voting.js"></script>
 </body>
 </html>
+
